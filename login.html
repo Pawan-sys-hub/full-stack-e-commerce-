@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMC Login</title>
+
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:400px;
+            margin:80px auto;
+            padding:20px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            background:white;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input[type="text"],
+        input[type="password"]{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+        }
+
+        .button{
+            width:100%;
+            padding:10px;
+            background:#2318bd;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .button:hover{
+            background:#1a1290;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Login Form</h1>
+
+    <form action="#" method="post">
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember Me</label>
+
+        <br><br>
+
+        <button type="submit" class="button">Login</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
