@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR · minimalist store</title>
+  <!-- Bootstrap 5.3.3 + custom style -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons (optional but nice) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---- reset / base ---- */
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 2.6rem;
+    }
+
+    /* ---- navbar ---- */
+    .navbar {
+      border-bottom: 1px solid #e0e0e0;
+      background: white !important;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 4px;
+      font-size: 1.8rem;
+    }
+    .nav-link {
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #000 !important;
+      transition: opacity 0.2s;
+      padding: 0.6rem 0.8rem !important;
+    }
+    .nav-link:hover { opacity: 0.5; }
+    .navbar-toggler {
+      border-color: #000;
+      border-radius: 0;
+      padding: 0.3rem 0.6rem;
+    }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ---- filter / search bar ---- */
+    .filter-section {
+      margin-bottom: 2.5rem;
+    }
+    .search-input {
+      border-radius: 0;
+      border: 1px solid #ccc;
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+    .search-input:focus {
+      border-color: #000;
+      box-shadow: none;
+    }
+    .search-btn {
+      border-radius: 0;
+      background: #000;
+      color: #fff;
+      border: 1px solid #000;
+      padding: 0.7rem 1.8rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .search-btn:hover {
+      background: #fff;
+      color: #000;
+    }
+    
+    .filter-hint {
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      color: #555;
+      margin-top: 0.5rem;
+    }
+
+    /* ---- cards ---- */
+    .card {
+      border: 1px solid #e0e0e0;
+      border-radius: 0;
+      transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.2s;
+      background: white;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
+      border-color: #000;
+    }
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.4s ease;
+      background: #fafafa;
+    }
+    .card:hover img {
+      filter: grayscale(0%);
+    }
+    .card-body {
+      padding: 1.5rem 1.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+    .price-tag {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      margin: 0.5rem 0 1rem;
+    }
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-link:hover .card {
+      border-color: #000;
+    }
+
+    /* ---- button ---- */
+    .btn-black {
+      background-color: #000;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.75rem 0;
+      border: 1px solid #000;
+      border-radius: 0;
+      transition: all 0.25s;
+      width: 100%;
+    }
+    .btn-black:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid #e0e0e0;
+      background: white;
+    }
+    footer h4 {
+      letter-spacing: 3px;
+      font-weight: 800;
+    }
+    .footer-muted {
+      font-size: 0.7rem;
+      letter-spacing: 1.2px;
+      color: #6c757d;
+      text-transform: uppercase;
+    }
+
+    .g-4 { --bs-gutter-y: 1.8rem; }
+
+    /* product 15 wide */
+    .wide-img {
+      height: 320px;
+      object-fit: cover;
+    }
+    @media (min-width: 768px) {
+      .wide-img { height: 380px; }
+    }
+    .btn-center {
+      max-width: 280px;
+      align-self: center;
+    }
+
+    /* no results */
+    .no-result {
+      display: none;
+      text-align: center;
+      padding: 3rem 0;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg bg-white py-3 sticky-top">
+    <div class="container">
+      <a class="navbar-brand text-dark" href="#">NOIR.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" 
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Accessories</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center">
+          <a href="#" class="nav-link mb-2 mb-lg-0 me-lg-4">Login / Register</a>
+          <a href="#" class="nav-link">Cart [0]</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="container pb-4">
+
+    <h1>Noir Collection</h1>
+
+    <!-- ===== FILTER + SEARCH ===== -->
+    <div class="filter-section row g-2 align-items-end justify-content-center">
+      <div class="col-12 col-md-6 col-lg-5">
+        <input type="text" id="searchInput" class="form-control search-input" 
+               placeholder="Search products... (e.g. coat, shirt, boot)" aria-label="Search">
+      </div>
+    
+      <div class="col-12 text-center">
+        <span class="filter-hint"><i class="fas fa-tag me-1"></i> type product name, category or style</span>
+      </div>
+    </div>
+
+    <!-- no result message -->
+    <div id="noResult" class="no-result">✧ no products found · try another keyword ✧</div>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <div class="row g-4" id="productGrid">
+
+      <!-- 1 T-Shirt -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Essential T-Shirt tshirt">
+        <a href="productdetails.html?id=1" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" class="card-img-top" alt="T-Shirt">
+            <div class="card-body text-center">
+              <h5 class="card-title">Essential T-Shirt</h5>
+              <div class="price-tag">$25.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2 Denim -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Classic Denim jeans">
+        <a href="productdetails.html?id=2" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600" class="card-img-top" alt="Jeans">
+            <div class="card-body text-center">
+              <h5 class="card-title">Classic Denim</h5>
+              <div class="price-tag">$40.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 3 Sneakers -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Runner Sneakers shoes sneaker">
+        <a href="productdetails.html?id=3" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" class="card-img-top" alt="Shoes">
+            <div class="card-body text-center">
+              <h5 class="card-title">Runner Sneakers</h5>
+              <div class="price-tag">$65.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4 Jacket (col-lg-6) -->
+      <div class="col-12 col-sm-6 col-lg-6 product-item" data-name="Monochrome Jacket jacket">
+        <a href="productdetails.html?id=4" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600" class="card-img-top" alt="Jacket">
+            <div class="card-body text-center">
+              <h5 class="card-title">Monochrome Jacket</h5>
+              <div class="price-tag">$80.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 5 Dress -->
+      <div class="col-12 col-sm-6 col-lg-6 product-item" data-name="Midnight Dress dress">
+        <a href="productdetails.html?id=5" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600" class="card-img-top" alt="Dress">
+            <div class="card-body text-center">
+              <h5 class="card-title">Midnight Dress</h5>
+              <div class="price-tag">$55.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 6 Sunglasses -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Aviator Sunglasses sunglasses">
+        <a href="productdetails.html?id=6" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" class="card-img-top" alt="Sunglasses">
+            <div class="card-body text-center">
+              <h5 class="card-title">Aviator Sunglasses</h5>
+              <div class="price-tag">$120.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 7 Leather Tote -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Leather Tote bag tote">
+        <a href="productdetails.html?id=7" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600" class="card-img-top" alt="Leather Tote">
+            <div class="card-body text-center">
+              <h5 class="card-title">Leather Tote</h5>
+              <div class="price-tag">$150.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 8 Watch -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Minimalist Watch watch">
+        <a href="productdetails.html?id=8" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" class="card-img-top" alt="Watch">
+            <div class="card-body text-center">
+              <h5 class="card-title">Minimalist Watch</h5>
+              <div class="price-tag">$195.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 9 Wool Coat -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Tailored Coat coat wool">
+        <a href="productdetails.html?id=9" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600" class="card-img-top" alt="Wool Coat">
+            <div class="card-body text-center">
+              <h5 class="card-title">Tailored Coat</h5>
+              <div class="price-tag">$220.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 10 Oxford Shirt -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Crisp Oxford Shirt shirt oxford">
+        <a href="productdetails.html?id=10" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e32f85e23?w=600" class="card-img-top" alt="Oxford Shirt">
+            <div class="card-body text-center">
+              <h5 class="card-title">Crisp Oxford Shirt</h5>
+              <div class="price-tag">$55.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 11 Sweater -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Ribbed Sweater sweater knit">
+        <a href="productdetails.html?id=11" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600" class="card-img-top" alt="Sweater">
+            <div class="card-body text-center">
+              <h5 class="card-title">Ribbed Sweater</h5>
+              <div class="price-tag">$75.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 12 Chelsea Boots -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Chelsea Boots boots chelsea">
+        <a href="productdetails.html?id=12" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600" class="card-img-top" alt="Boots">
+            <div class="card-body text-center">
+              <h5 class="card-title">Chelsea Boots</h5>
+              <div class="price-tag">$140.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 13 Beanie -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Knit Beanie beanie hat">
+        <a href="productdetails.html?id=13" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600" class="card-img-top" alt="Beanie">
+            <div class="card-body text-center">
+              <h5 class="card-title">Knit Beanie</h5>
+              <div class="price-tag">$30.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 14 Belt -->
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-name="Classic Leather Belt belt">
+        <a href="productdetails.html?id=14" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" class="card-img-top" alt="Belt">
+            <div class="card-body text-center">
+              <h5 class="card-title">Classic Leather Belt</h5>
+              <div class="price-tag">$45.00</div>
+              <button class="btn btn-black mt-auto">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 15 Crossbody Pouch (full width) -->
+      <div class="col-12 col-lg-12 product-item" data-name="Crossbody Pouch pouch crossbody">
+        <a href="productdetails.html?id=15" class="product-link">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1200" class="card-img-top wide-img" alt="Crossbody Pouch">
+            <div class="card-body text-center">
+              <h5 class="card-title">Crossbody Pouch</h5>
+              <div class="price-tag">$85.00</div>
+              <button class="btn btn-black mt-auto btn-center">Add to Cart</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div> <!-- /row -->
+  </div> <!-- /container -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-top py-5 bg-white mt-5">
+    <div class="container text-center">
+      <h4 class="text-uppercase fw-bold mb-3" style="letter-spacing: 2px;">NOIR.</h4>
+      <p class="footer-muted mb-0">&copy; 2026 Minimalist Fashion Store. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ===== FILTER / SEARCH SCRIPT ===== -->
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      
+      const clearBtn = document.getElementById('clearBtn');
+      const productItems = document.querySelectorAll('.product-item');
+      const noResult = document.getElementById('noResult');
+
+      function filterProducts() {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        productItems.forEach(item => {
+          const name = item.getAttribute('data-name')?.toLowerCase() || '';
+          // show if query is empty or name contains query
+          if (query === '' || name.includes(query)) {
+            item.style.display = 'block';
+            visibleCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        // toggle no-result message
+        if (visibleCount === 0 && query !== '') {
+          noResult.style.display = 'block';
+        } else {
+          noResult.style.display = 'none';
+        }
+      }
+
+      // search on button click
+      searchBtn.addEventListener('click', filterProducts);
+
+      // search on Enter key
+      searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') {
+          filterProducts();
+        }
+      });
+
+      // clear button: reset input + show all
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterProducts();
+        searchInput.focus();
+      });
+
+      // optional: real-time search (uncomment if desired)
+      // searchInput.addEventListener('input', filterProducts);
+
+      // initial: show all
+      filterProducts();
+    })();
+  </script>
+
+</body>
+</html>
